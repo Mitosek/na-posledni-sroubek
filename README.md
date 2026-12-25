@@ -4,7 +4,9 @@
 
 ## Spuštění
 
-Otevři `web/index.html` v prohlížeči. Nic se neinstaluje, hra potřebuje jen zapnuté 3D (WebGL). Písma se načítají z internetu, bez něj se použijí náhradní.
+Hraj rovnou v prohlížeči: https://mitosek.github.io/na-posledni-sroubek/
+
+Nebo si repozitář stáhni. Otevři `web/index.html` v prohlížeči. Nic se neinstaluje, hra potřebuje jen zapnuté 3D (WebGL). Písma se načítají z internetu, bez něj se použijí náhradní.
 
 ## Větve
 
