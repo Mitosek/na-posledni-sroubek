@@ -70,6 +70,6 @@ function prisnost(S, zk) { const o = OBTIZNOST[obt(S)], d = []; if ((zk.rad || 0
 
 // ---------- Značka ----------
 const LOGO = { tvar: { kruh: ['kruh', 'circle'], stit: ['štít', 'shield'], sest: ['šestiúhelník', 'hexagon'], ctverec: ['čtverec', 'square'], hvezda: ['hvězda', 'star'] }, ikona: { sroubek: ['šroubek', 'screw'], klic: ['klíč', 'wrench'], blesk: ['blesk', 'lightning'], mobil: ['mobil', 'phone'], srdce: ['srdce', 'heart'], cip: ['čip', 'chip'], dron: ['dron', 'drone'], kocka: ['kočka', 'cat'] }, barvy: [0x23403f, 0x1f3654, 0xb3262a, 0xf0c419, 0xe8632a, 0x7a4ac0, 0x2f8a4a, 0x17191c, 0xf2ede2, 0xe98ab0] };
-const VYCHOZI_ZNACKA = { nazev: 'Na poslední šroubek', tvar: 'kruh', ikona: 'sroubek', b1: 0x23403f, b2: 0xf0c419 }, znacka = S => ({ ...VYCHOZI_ZNACKA, ...S.znacka });
+const VYCHOZI_ZNACKA = { nazev: 'Na poslední šroubek', tvar: 'kruh', ikona: 'sroubek', b1: 0x23403f, b2: 0xf0c419 }, VYCHOZI_JM = ['Na poslední šroubek', 'The Last Screw'], znacka = S => { const z = { ...VYCHOZI_ZNACKA, ...S.znacka }; if (VYCHOZI_JM.includes(z.nazev)) z.nazev = t(VYCHOZI_JM); return z; };   // nepřejmenovaný obchod se jmenuje podle jazyka hry
 
 if (typeof module !== 'undefined') module.exports = { ZBOZI, MIST_ZBOZI, mistNaZbozi, zbz, vystaveno, dostupne, prvniZasoba, slevaMnozstvi, cenaNakupu, koupZbozi, doplnRegaly, poptavka, vybiraZbozi, cenaKosiku, prodejKosik, zapisChybi, platba, coNabidnout, odpovedNaNabidku, REC_NABIDKA, CENA_ESHOPU, POSTOVNE, KRABICE, krabicePro, nocniObjednavky, lzeZabalit, odesli, OBTIZNOST, obt, prisnost, LOGO, znacka };
