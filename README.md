@@ -1,0 +1,33 @@
+# Na poslední šroubek
+
+3D hra v prohlížeči. Vedeš servis počítačů, mobilů a další elektroniky: vyslechneš zákazníka, najdeš závadu, zařízení rozebereš, opravíš a zase složíš.
+
+## Spuštění
+
+Otevři `web/index.html` v prohlížeči. Nic se neinstaluje, hra potřebuje jen zapnuté 3D (WebGL). Písma se načítají z internetu, bez něj se použijí náhradní.
+
+## Větve
+
+| Větev | Co v ní je |
+|---|---|
+| `main` | poslední ověřená verze |
+| `verze-1` | základ hry |
+| `verze-2` | nová prodejna, lidé a náměstí |
+| `verze-3` | dřevěná dílna, příběhy, události, nová zařízení, závody, zařizování obchodu |
+
+Každá nová verze vzniká ve vlastní větvi `verze-N`. Když se něco pokazí, stačí se vrátit k předchozí.
+
+## Co je kde
+
+- `web/data.js` díly, modely, vylepšení a zákazníci
+- `web/logika.js` pravidla oprav, závady, ceny a závody
+- `web/pribehy.js` příběhy, události, úkoly a sbírka
+- `web/modely.js`, `web/nova.js`, `web/sbirka3d.js` 3D modely
+- `web/obchod.js`, `web/zazemi.js`, `web/zarizeni.js`, `web/dilna.js` prodejna, náměstí a dílna
+- `web/lide.js` zákazníci
+- `web/pracoviste.js` práce na stole
+- `web/hra.js` průběh hry a okna
+
+## Testy
+
+`npm install`, potom `npm test` pro pravidla a `npm run test:web` pro hru v prohlížeči.

@@ -27,7 +27,8 @@ const KAT = {
   gpu: ['Grafická karta', 'Graphics card'], zdroj: ['Zdroj', 'Power supply'], disk: ['Disk', 'Drive'], vent: ['Ventilátor', 'Case fan'], cmos: ['Baterie BIOSu', 'BIOS battery'],
   kond: ['Kondenzátor', 'Capacitor'], pojistka: ['Pojistka', 'Fuse'], displej: ['Displej', 'Display'], baterie: ['Baterie', 'Battery'], kamera: ['Fotoaparát', 'Camera'],
   port: ['Nabíjecí konektor', 'Charging port'], repro: ['Reproduktor', 'Speaker'], klavesnice: ['Klávesnice', 'Keyboard'], ventilator: ['Ventilátor notebooku', 'Laptop fan'],
-  jack: ['Napájecí konektor', 'Power jack'], ventK: ['Ventilátor konzole', 'Console fan'], zdrojK: ['Zdroj konzole', 'Console power supply'], mech: ['Disková mechanika', 'Disc drive'], hdmi: ['Konektor HDMI', 'HDMI port'], sodimm: ['Paměť do notebooku', 'Laptop memory'], m2: ['Disk M.2', 'M.2 drive'], pasta: ['Teplovodivá pasta', 'Thermal paste']
+  jack: ['Napájecí konektor', 'Power jack'], ventK: ['Ventilátor konzole', 'Console fan'], zdrojK: ['Zdroj konzole', 'Console power supply'], mech: ['Disková mechanika', 'Disc drive'], hdmi: ['Konektor HDMI', 'HDMI port'], sodimm: ['Paměť do notebooku', 'Laptop memory'], m2: ['Disk M.2', 'M.2 drive'], pasta: ['Teplovodivá pasta', 'Thermal paste'],
+  motor: ['Motorek dronu', 'Drone motor'], vrtule: ['Vrtule', 'Propeller'], gps: ['Modul GPS', 'GPS module'], senzor: ['Snímač tepu', 'Heart rate sensor'], korunka: ['Korunka', 'Crown'], toner: ['Toner', 'Toner'], valecek: ['Podávací váleček', 'Feed roller'], pec: ['Zapékací jednotka', 'Fuser unit'], trafo: ['Napájecí modul', 'Power module'], slot: ['Slot na kazety', 'Cartridge slot'], ovladac: ['Ovladač', 'Controller']
 };
 const KVALITA = [null, ['levný', 'budget'], ['standardní', 'standard'], ['prémiový', 'premium']];
 const KVALITA_N = [null, ['neoriginál', 'aftermarket'], ['ověřená náhrada', 'trusted copy'], ['originál', 'original']];
@@ -80,6 +81,14 @@ pridej('sodimm', 2, 1190, 'Rychlík SO-DIMM 16 GB', { gb: 16 });
 pridej('m2', 1, 890, 'Svižník M.2 500 GB', { gb: 500 });
 pridej('m2', 2, 1690, 'Svižník M.2 1 TB', { gb: 1000 });
 
+// Díly pro vlastní stroje: vodní chlazení a podsvícení
+pridej('chladic', 3, 3490, ['Ledovec 240, vodní', 'Ledovec 240 liquid'], { id: 'voda-1', vyska: 1.45, odvod: 330, hluk: 0, voda: 1 });
+pridej('chladic', 3, 4990, ['Ledovec Duha 240, vodní', 'Ledovec Duha 240 liquid'], { id: 'voda-2', vyska: 1.45, odvod: 380, hluk: 0, voda: 1, rgb: 1 });
+pridej('ram', 3, 1490, 'Duha DDR4 16 GB', { id: 'ram-rgb4', ddr: 'DDR4', gb: 16, barva: 0x1b1d20, rgb: 1 });
+pridej('ram', 3, 3690, 'Duha DDR5 32 GB', { id: 'ram-rgb5', ddr: 'DDR5', gb: 32, barva: 0x1b1d20, rgb: 1 });
+pridej('vent', 3, 590, 'Větrník Duha 120', { id: 'vent-rgb', hluk: 0, rgb: 1 });
+pridej('gpu', 3, 34900, 'Pixelon 95 Titan', { id: 'gpu-titan', vykon: 165, tdp: 420, delka: 3.0, barva: 0x24272c, rgb: 1 });
+
 const MODELY = {
   tel: [
     { id: 'boruvka12', n: 'Borůvka 12', k: 1, cena: 7900, barva: 0x31548f, kamer: 2 },
@@ -96,12 +105,16 @@ const MODELY = {
   kon: [
     { id: 'hraj5', n: 'HrajStanice 5', k: 1, cena: 11900, barva: 0xe6e9eb },
     { id: 'kostka', n: 'Kostka X', k: 1.1, cena: 12900, barva: 0x1b1d20 }
-  ]
+  ],
+  dron: [{ id: 'kuryr4', n: 'Kurýr 4', k: 1, cena: 14900, barva: 0xd9762b }, { id: 'vazka', n: 'Vážka Mini', k: .7, cena: 8900, barva: 0xd5d9dc }],
+  hod: [{ id: 'tiktak3', n: 'TikTak 3', k: 1, cena: 6900, barva: 0x2b2f34 }, { id: 'puls', n: 'Puls Sport', k: .75, cena: 4900, barva: 0xc8503a }],
+  tisk: [{ id: 'papirak', n: 'Papírák 210', k: 1, cena: 4900, barva: 0xe0e2e2 }, { id: 'kancelot', n: 'Kancelot Pro', k: 1.4, cena: 8900, barva: 0x3a3f46 }],
+  retro: [{ id: 'hrajtron', n: 'Hrajtron 8', k: 1, cena: 3900, barva: 0xcdc6b8 }, { id: 'mega16', n: 'Megabox 16', k: 1.2, cena: 4700, barva: 0x26282d }]
 };
-const CENY = { tel: { displej: 2300, baterie: 650, kamera: 1200, port: 390, repro: 290, deska: 4900 }, ntb: { displej: 2700, baterie: 1300, klavesnice: 1050, ventilator: 560, jack: 340, deska: 6500 }, kon: { ventK: 620, zdrojK: 1450, mech: 1700, deska: 5900 } };
-for (const typ of ['tel', 'ntb', 'kon']) for (const m of MODELY[typ]) for (const [kat, c] of Object.entries(CENY[typ])) for (const [q, k] of [[1, .55], [2, 1], [3, 1.55]])
+const CENY = { tel: { displej: 2300, baterie: 650, kamera: 1200, port: 390, repro: 290, deska: 4900 }, ntb: { displej: 2700, baterie: 1300, klavesnice: 1050, ventilator: 560, jack: 340, deska: 6500 }, kon: { ventK: 620, zdrojK: 1450, mech: 1700, deska: 5900 }, dron: { motor: 480, vrtule: 120, baterie: 1400, kamera: 2600, gps: 620, deska: 3900 }, hod: { displej: 1900, baterie: 420, senzor: 560, korunka: 240, deska: 2600 }, tisk: { toner: 890, valecek: 240, pec: 1250, deska: 1700 }, retro: { trafo: 490, slot: 320, ovladac: 390, deska: 1400 } };
+for (const typ of Object.keys(CENY)) for (const m of MODELY[typ]) for (const [kat, c] of Object.entries(CENY[typ])) for (const [q, k] of [[1, .55], [2, 1], [3, 1.55]])
   if (!(kat === 'deska' && q === 1)) pridej(kat, q, Math.round(c * m.k * k / 10) * 10, [`${KAT[kat][0]} ${m.n}`, `${m.n} ${KAT[kat][1].toLowerCase()}`], { id: `${m.id}-${kat}-${q}`, model: m.id });
-const model = id => [...MODELY.tel, ...MODELY.ntb, ...MODELY.kon].find(m => m.id === id);
+const model = id => Object.values(MODELY).flat().find(m => m.id === id);
 
 // ---------- Vylepšení ----------
 const VYLEPSENI = [
@@ -151,5 +164,5 @@ const POVAHY = {
     super: ['Boží! Hodím vás do storíčka.', 'Amazing! You are going in my story.'] }
 };
 const JMENA = { m: ['Petr', 'Tomáš', 'Jakub', 'Ondřej', 'Vojta', 'Karel', 'Marek', 'Filip', 'Josef', 'David', 'Radek', 'Milan'], z: ['Jana', 'Tereza', 'Lucie', 'Eliška', 'Věra', 'Barbora', 'Kateřina', 'Hana', 'Zdena', 'Monika', 'Adéla', 'Ivana'], p: ['Kolář', 'Beran', 'Zelenka', 'Holub', 'Kučera', 'Mráz', 'Sýkora', 'Vrba', 'Jelínek', 'Tichý', 'Bureš', 'Fiala'], pz: ['Kolářová', 'Beranová', 'Zelenková', 'Holubová', 'Kučerová', 'Mrázová', 'Sýkorová', 'Vrbová', 'Jelínková', 'Tichá', 'Burešová', 'Fialová'] };
-const TYPY = { pc: ['Stolní počítač', 'Desktop PC'], tel: ['Mobil', 'Phone'], ntb: ['Notebook', 'Laptop'], kon: ['Konzole', 'Console'] };
+const TYPY = { pc: ['Stolní počítač', 'Desktop PC'], tel: ['Mobil', 'Phone'], ntb: ['Notebook', 'Laptop'], kon: ['Konzole', 'Console'], tisk: ['Tiskárna', 'Printer'], hod: ['Chytré hodinky', 'Smartwatch'], retro: ['Retro konzole', 'Retro console'], dron: ['Dron', 'Drone'] };
 if (typeof module !== 'undefined') module.exports = { JAZYK, t, NASTROJE, NASTROJ, KAT, KVALITA, KVALITA_N, DILY, MODELY, CENY, model, VYLEPSENI, POVAHY, JMENA, TYPY };
