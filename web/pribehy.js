@@ -109,6 +109,7 @@ const SBIRKA = {
 };
 const ziskej = (S, id) => { if (S.volna || (S.sbirka ||= []).includes(id)) return false; S.sbirka.push(id); return true; };
 const USPECHY = [
+  { id: 'ridic', n: ['Hladká jízda', 'Smooth driver'], p: ['Dojeď 5× k zákazníkovi bez nehody a bez pokuty.', 'Reach 5 customers without a crash or a fine.'], ma: S => [S.stat.hladce || 0, 5] },
   { id: 'poklady', n: ['Bystré oko', 'Sharp eye'], p: ['Najdi 9 věcí schovaných o svátcích.', 'Find 9 things hidden during holidays.'], ma: S => [S.stat.poklady || 0, 9] },
   { id: 'fotky', n: ['Zachránce vzpomínek', 'Memory keeper'], p: ['Zachraň 20 fotek z rozbitých disků a mobilů.', 'Rescue 20 photos from broken drives and phones.'], ma: S => [S.stat.fotky || 0, 20] },
   { id: 'kocka', n: ['Kočičí člověk', 'Cat person'], p: ['Pohlaď kočku v deseti různých dnech.', 'Pet the cat on ten different days.'], ma: S => [S.kocka?.hlazeno || 0, 10] }, { id: 'pratele', n: ['Parta', 'The gang'], p: ['Získej tři dobré kamarády.', 'Make three good friends.'], ma: S => [Object.values(S.byt?.pratele || {}).filter(n => n >= 3).length, 3] }, { id: 'domov', n: ['Konečně doma', 'Home at last'], p: ['Kup do bytu osm věcí.', 'Buy eight things for your flat.'], ma: S => [Object.keys(S.byt?.ma || {}).length, 8] }, { id: 'fotka', n: ['Úsměv, prosím', 'Say cheese'], p: ['Vyfoť svůj obchod.', 'Take a picture of your shop.'], ma: S => [S.stat.fotek ? 1 : 0, 1] },

@@ -24,6 +24,7 @@ Nebo si repozitář stáhni. Otevři `web/index.html` v prohlížeči. Nic se ne
 | `verze-9` | štítky zakázek: čeká na díly, díly dorazily |
 | `verze-10` | lepší grafika: čisté stíny a barvy, nová podložka a miska na šroubky, prach, praskliny, nohy zákazníků, obrázky vylepšení, ikony v menu |
 | `verze-11` | anglické nápisy v obchodě, dílně, na náměstí i na zařízeních (`web/napisy.js`) |
+| `verze-12` | auta v garáži, záchrana fotek, svátky, první den krok za krokem, dodávka a dny na cestách |
 
 Každá nová verze vzniká ve vlastní větvi `verze-N`. Když se něco pokazí, stačí se vrátit k předchozí.
 
