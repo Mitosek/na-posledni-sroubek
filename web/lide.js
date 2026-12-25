@@ -115,6 +115,10 @@ function* stavPostavu(k, g) {
   yield;
   sit(sit3(tf, [-3.7, -4.2, -4.1], [3.7, 4.95, 1.9], .1, U), ml, telo);
   yield;
+  // Nohy: kalhoty nebo sukně a boty; při chůzi se kývou podle toho, jak rychle se člověk posouvá
+  const babi = k.povaha === 'babicka', kalB = obl === 'lacl' ? 0x2f4f74 : obl === 'sako' ? bo.getHex() : z([0x2b3a52, 0x23272e, 0x4a4238, 0x35506e]), kalM = M.m('kalhoty' + kalB, kalB, .92, 0), botB = babi ? 0x4a2f26 : z([0xe9e6de, 0x26282c, 0x7a4a2c, 0xc8412f]), nohy = [-1, 1].map(x => { const n = new T3.Group(); n.position.set(x * .74, -3.3, .3); telo.add(n); if (babi) valec(n, M.barva(0xd9b79a, .8, 0), .3, 4.4, 0, -2.9, 0, 'y', 18); else { const q = sit(geo('nohaK' + (zena ? 1 : 0), () => { const c = new T3.CylinderGeometry(zena ? .74 : .82, .46, 5.1, 22, 6); c.translate(0, -2.45, 0); return c; }), kalM, n); q.scale.z = 1.08; } const b = sit(geo('botaL', () => { const c = new T3.SphereGeometry(1, 24, 16); c.scale(.5, .42, .95); return c; }), M.barva(botB, .55, .02), n, 0, -5.28, -.34); b.castShadow = true; kvadr(n, M.barva(0xefece4, .7, 0), .92, .2, 1.72, 0, -5.58, -.34, .09); return n; }); if (babi) sit(geo('sukneL', () => { const c = new T3.CylinderGeometry(1.75, 2.15, 4.2, 40, 1, true); c.translate(0, -4.3, .3); return c; }), M.c['sukne' + kalB] ||= new T3.MeshStandardMaterial({ color: kalB, roughness: .95, side: T3.DoubleSide }), telo);
+  let krokF = 0, pz = null; const jdi = dt => { const p = g.position; if (pz && dt > 0) { const v = Math.hypot(p.x - pz[0], p.z - pz[1]) / dt; krokF += Math.min(v, 20) * dt * .62; const a = Math.min(.62, v * .07); nohy.forEach((n, i) => { n.rotation.x += ((i ? 1 : -1) * Math.sin(krokF) * a - n.rotation.x) * Math.min(1, dt * 16); }); } pz = [p.x, p.z]; };
+  yield;
   // Límec, kapuce, manžety
   const krk = (P2, mat, lo, hi, kk = .075, f0) => sit(sit3(f0 || ((x, y, zz) => vzd(P2, x, y, zz)), lo, hi, kk, U), mat, telo), kruh = (y, r, rz, zz, tl, k2 = .15, od = 0, dol = 2 * PI, pokl = 0) => Array.from({ length: 14 }, (_, i) => { const a = od + dol * i / 14, b = od + dol * (i + 1) / 14; return kap([Math.cos(a) * r, y + Math.sin(a) * pokl, zz + Math.sin(a) * rz], [Math.cos(b) * r, y + Math.sin(b) * pokl, zz + Math.sin(b) * rz], tl, tl, k2); });
   const plna = M.m('latka' + bo.getHex() + obl, tm(bo, .86).getHex(), .9, 0, { bumpMap: M.sum('latka', 60, [5, 5]), bumpScale: .25 });
@@ -136,7 +140,7 @@ function* stavPostavu(k, g) {
   // ---------- Život ----------
   let nal = 'klid', sm = 0, ot2 = 0, mrk = 1 + Math.random() * 2, poh = [0, 0], pohC = [0, 0], pohT = 0, ob = [0, 0]; const CIL = { klid: .12, usmev: 1, smutek: -.75 };
   usta(.12, 0); g.userData.nalada = n => { nal = n; }; g.userData.hlava = hlava;
-  g.userData.zij = (cas, dt, mluvi) => {
+  g.userData.zij = (cas, dt, mluvi) => { jdi(dt);
     const k1 = 1 - Math.exp(-dt * 7), v = Math.abs(Math.sin(cas * 9.3)) * .55 + Math.abs(Math.sin(cas * 5.7 + 1)) * .45; sm += (CIL[nal] - sm) * k1; ot2 += ((mluvi ? v * .85 : nal === 'usmev' ? .3 : 0) - ot2) * Math.min(1, dt * 18); usta(sm, ot2);
     const u = nal === 'smutek' ? [.05, .34] : nal === 'usmev' ? [.07, .02] : mluvi ? [.03 + Math.sin(cas * 3) * .02, .04] : [0, 0]; ob[0] += (u[0] - ob[0]) * k1; ob[1] += (u[1] - ob[1]) * k1; for (const o of oboci) { o.position.y = o.userData.y + ob[0]; o.rotation.z = -o.userData.x * ob[1]; }
     if ((pohT -= dt) < 0) { pohT = .8 + Math.random() * 2.6; pohC = Math.random() < .6 ? [0, 0] : [(Math.random() - .5) * .5, (Math.random() - .6) * .3]; } poh[0] += (pohC[0] - poh[0]) * Math.min(1, dt * 14); poh[1] += (pohC[1] - poh[1]) * Math.min(1, dt * 14); mrk -= dt; if (mrk < -.14) mrk = 1.6 + Math.random() * 3.4; const zav = mrk < 0 ? 1 - Math.abs(mrk + .07) / .07 : 0;
