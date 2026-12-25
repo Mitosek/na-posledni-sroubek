@@ -45,7 +45,7 @@ function vytvorPracoviste(D, H) {
     const c = PODL[konf()].s, n = SCHEMA[z.typ].filter(x => x.druh === 'sroub').length, w = Math.min(n, c[3]) * c[2] + c[2] * .4, d = Math.ceil(n / c[3]) * c[4] + c[4] * .3; tacek = kvadr(D.scena, M.barva(0xe6eaec, .5, .1), w, .02, d, c[0] + w / 2 - c[2] * .7, .035, c[1] + d / 2 - c[4] * .65, .008);
     koren.add(duchove); for (const p of SCHEMA[z.typ]) umisti(p.id, true); obnovVzhled(); W.obnovDuchy(); W.vezmi(W.nastroj);
   };
-  W.uklid = () => { W.vypni(true); W.drz = null; Object.keys(obsazeno).forEach(k => delete obsazeno[k]); pohyby.length = 0; if (koren) { duchove.removeFromParent(); koren.removeFromParent(); } stul.clear(); tacek?.removeFromParent(); zvyrazni(null); W.najet = null; sada = z = zk = koren = null; H.ukazatel(null); };
+  W.uklid = () => { W.vypni(true); W.drz = null; Object.keys(obsazeno).forEach(k => delete obsazeno[k]); pohyby.length = 0; if (koren) { duchove.removeFromParent(); koren.removeFromParent(); zlikviduj(koren); } zlikviduj(stul); stul.clear(); tacek?.removeFromParent(); zvyrazni(null); W.najet = null; sada = z = zk = koren = null; H.ukazatel(null); };
   function obnovVzhled() {
     sada.prachy.forEach(p => { p.visible = z.prach > .08 && (!p.userData.drzi || je(z, p.userData.drzi)); }); matPrach().opacity = Math.min(1, z.prach * 1.15);
     const kor = obj('deska')?.userData.koroze; if (kor) { kor.visible = z.koroze > .05; kor.material.opacity = Math.min(1, z.koroze); }
