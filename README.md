@@ -19,6 +19,7 @@ Otevři `web/index.html` v prohlížeči. Nic se neinstaluje, hra potřebuje jen
 | `verze-6` | servisní příručka s videonávody, kávovar, vysavač, televize a koloběžka, rady k novinkám, ovládání na telefonu |
 | `verze-7` | hratelný automat, soupeř FixPoint se souboji, mikroskop, vlastní vynálezy |
 | `verze-8` | byt a večery s kamarády, kočka, fotorežim, tři uložené hry a přenos kódem |
+| `verze-9` | štítky zakázek: čeká na díly, díly dorazily |
 
 Každá nová verze vzniká ve vlastní větvi `verze-N`. Když se něco pokazí, stačí se vrátit k předchozí.
 
