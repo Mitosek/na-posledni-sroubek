@@ -96,7 +96,7 @@ function vytvorObchod({ scena, mistnost, kresl, kamera }) {
   // Části náměstí do skupin, aby šlo pobočce vyměnit výhled
   const casti = {}; { const d = [...V.children]; znacky.forEach(([n, i], j) => { if (n === 'konec') return; const g0 = casti[n] = new T3.Group(); d.slice(i, znacky[j + 1][1]).forEach(o => g0.add(o)); V.add(g0); }); }
   let auP = null; const parkuj = z => { if (auP) { auP.removeFromParent(); zlikviduj(auP); auP = null; } if (!z) return; auP = new T3.Group(); const k = POSTAV.auto(z).koren; k.traverse(o => { o.castShadow = false; }); auP.add(k); auP.scale.setScalar(7.4); auP.position.set(-11, YG - .4, 84); auP.rotation.y = PI + .1; V.add(auP); };
-  let dodP = null; const dodavka = zn => { if (dodP) { dodP.removeFromParent(); zlikviduj(dodP); dodP = null; for (const s of ['LL', 'LP', 'Z']) { M.zapomen('dod' + s); delete M.c['pdod' + s]; } } if (!zn) return; dodP = postavDodavku(zn); dodP.scale.setScalar(9.2); dodP.position.set(46, YG - .3, 118); dodP.rotation.y = PI / 2; dodP.traverse(o => { o.castShadow = false; }); V.add(dodP); };
+  let dodP = null; const dodavka = zn => { if (dodP) { dodP.removeFromParent(); zlikviduj(dodP); dodP = null; for (const s of ['LL', 'LP', 'Z']) { M.zapomen('dod' + s); delete M.c['pdod' + s]; } } if (!zn) return; dodP = postavDodavku(zn); dodP.scale.setScalar(9.2); dodP.position.set(25, YG - .3, 118); dodP.rotation.y = PI / 2; dodP.traverse(o => { o.castShadow = false; }); V.add(dodP); };
   const prostredi = vytvorProstredi({ V, YG, casti, obl, lam, snih, sviti, pohyb, dl, strom });
   V.traverse(o => { if (o.isMesh) o.castShadow = o.receiveShadow = false; });
 
