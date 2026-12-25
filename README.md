@@ -15,6 +15,7 @@ Otevři `web/index.html` v prohlížeči. Nic se neinstaluje, hra potřebuje jen
 | `verze-2` | nová prodejna, lidé a náměstí |
 | `verze-3` | dřevěná dílna, příběhy, události, nová zařízení, závody, zařizování obchodu |
 | `verze-4` | prodej zboží, příprodej, e-shop, vlastní značka, obtížnost, úprava nábytku a dílny |
+| `verze-5` | pobočky, zaměstnanci s pohovory, mapa města, dodávka a výjezdy |
 
 Každá nová verze vzniká ve vlastní větvi `verze-N`. Když se něco pokazí, stačí se vrátit k předchozí.
 
@@ -24,6 +25,7 @@ Každá nová verze vzniká ve vlastní větvi `verze-N`. Když se něco pokazí
 - `web/logika.js` pravidla oprav, závady, ceny a závody
 - `web/pribehy.js` příběhy, události, úkoly a sbírka
 - `web/prodej.js`, `web/zbozi3d.js` prodej zboží, e-shop, obtížnost a značka
+- `web/firma.js`, `web/mapa.js`, `web/prostredi.js` pobočky, zaměstnanci, mapa a výhledy z výlohy
 - `web/modely.js`, `web/nova.js`, `web/sbirka3d.js` 3D modely
 - `web/obchod.js`, `web/zazemi.js`, `web/zarizeni.js`, `web/dilna.js` prodejna, náměstí a dílna
 - `web/lide.js` zákazníci
