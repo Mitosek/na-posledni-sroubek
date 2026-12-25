@@ -372,8 +372,19 @@ const ZAVADY = [
   Z('portK', 'kolo', 2, 2, ['vymena:port'], vada('port', 'mrtvy'), ['Nenabíjí? Na kabelu nabíjení má být 42 V.', 'Not charging? The charging cable should read 42 V.'],
     [['Nechal{|a} jsem ji v dešti s otevřenou krytkou. Už se nenabíjí.', 'I left it in the rain with the cap open. It no longer charges.']]),
   Z('swK', 'kolo', 2, 1, ['software'], z => { z.sw = 'system'; }, ['Displej ukazuje chybu E10? Nahraj systém kabelem.', 'The display says E10? Reinstall the system over the cable.'],
-    [['Na displeji svítí E10. Benzin to není, to jsem zkoušel{|a} hledat.', 'The display says E10. It is not the petrol, I looked it up.']])
+    [['Na displeji svítí E10. Benzin to není, to jsem zkoušel{|a} hledat.', 'The display says E10. It is not the petrol, I looked it up.']]),
+
+  // Pod mikroskopem: deska je mrtvá, ale vyměnit se nemusí. mik = co se na ní dělá
+  Z('mikroT', 'tel', 3, 1, ['mikro'], z => { z.prvky.deska.stav = 'mikro'; z.mikro = 'zkrat'; }, ['Mobil je mrtvý a pojistka i baterie jsou v pořádku? Na desce je zkrat. Vyndej ji a dej pod mikroskop.', 'Phone is dead but fuse and battery are fine? There is a short on the board. Take it out and put it under the microscope.'],
+    [['Jinde řekli, že je na odpis. Jsou tam ale fotky ze svatby.', 'Another shop wrote it off. But the wedding photos are on it.']]),
+  Z('mikroN', 'ntb', 3, 1, ['mikro'], z => { z.prvky.deska.stav = 'mikro'; z.mikro = 'cip'; }, ['Napětí je všude v pořádku a notebook nereaguje? Uvolnil se čip. Desku dej pod mikroskop.', 'Voltage is fine everywhere and the laptop does not react? A chip has come loose. Put the board under the microscope.'],
+    [['Hodně se zahřál, cuknul a od té doby nic. V záruce už není o čtyři dny.', 'It got very hot, twitched and then nothing. The warranty ended four days ago.']]),
+  Z('mikroK', 'kon', 3, 1, ['mikro'], z => { z.prvky.deska.stav = 'mikro'; z.mikro = 'cip'; }, ['Zdroj i pojistka jsou zdravé? Pod grafickým čipem praskl cín. Desku dej pod mikroskop.', 'Power supply and fuse are healthy? The solder under the graphics chip cracked. Put the board under the microscope.'],
+    [['Brácha ji zkoušel zapéct v troubě. Prý to viděl na internetu.', 'My brother tried baking it in the oven. He saw it on the internet.']]),
+  Z('mikroD', 'dron', 2, 1, ['mikro'], z => { z.prvky.deska.stav = 'mikro'; z.mikro = 'cesta'; }, ['Baterie je plná a dron nereaguje? Na desce je přerušená cesta. Patří pod mikroskop.', 'Battery full but the drone does not respond? A trace on the board is broken. It belongs under the microscope.'],
+    [['Přistál v potoce. Usušil{|a} jsem ho v rýži a pak ho rozbila rýže.', 'It landed in a stream. I dried it in rice, and then the rice broke it.']])
 ];
+for (const f of ZAVADY) if (f.op[0] === 'mikro') f.mik = 1;
 // Zařízení, která se zkoušejí podle seznamu součástí: [název, hodnota, v pořádku, co je při zkoušce poznat]
 const NOVE = {
   dron: { proud: z => je(z, 'baterie') && z.prvky.baterie.stav !== 'mrtvy' && zdravy(z, 'deska'), testy: z => [[['Napětí baterie', 'Battery voltage'], zdravy(z, 'baterie') ? '15,4 V' : '13,1 V', zdravy(z, 'baterie')],
@@ -391,13 +402,13 @@ const NOVE = {
 const zavada = id => ZAVADY.find(x => x.id === id);
 
 // Práce, které jde nacenit: [název, cena práce]
-const PRACE = {
+const PRACE = { mikro: [['Oprava pod mikroskopem', 'Microscope repair'], 3400],
   zapojeni: [['Zapojení a kontrola kabelů', 'Reseat and check cables'], 350], cisteni: [['Vyčištění', 'Cleaning'], 400], pasta: [['Nová teplovodivá pasta', 'New thermal paste'], 300], software: [['Oprava systému', 'System repair'], 500], papir: [['Vytažení zaseknutého papíru', 'Clearing a paper jam'], 350],
   'pajeni:kond': [['Pájení kondenzátoru', 'Capacitor soldering'], 900], 'pajeni:pojistka': [['Pájení pojistky', 'Fuse soldering'], 1100], 'pajeni:hdmi': [['Pájení konektoru HDMI', 'HDMI port soldering'], 1200]
 };
 const PRACE_KAT = { pc: ['zdroj', 'ram', 'gpu', 'disk', 'chladic', 'vent', 'cmos', 'cpu', 'deska'], tel: ['displej', 'baterie', 'port', 'kamera', 'repro', 'deska'], ntb: ['baterie', 'displej', 'klavesnice', 'm2', 'sodimm', 'ventilator', 'jack', 'deska'], kon: ['zdrojK', 'ventK', 'mech', 'm2', 'deska'], dron: ['vrtule', 'motor', 'baterie', 'gps', 'kamera', 'deska'], hod: ['displej', 'baterie', 'senzor', 'korunka', 'deska'], tisk: ['toner', 'valecek', 'pec', 'deska'], retro: ['ovladac', 'trafo', 'slot', 'deska'], kava: ['cerpadlo', 'bojler', 'mlynek', 'sparka', 'tesneni', 'deska'], vys: ['baterie', 'filtr', 'kartac', 'bocni', 'saci', 'kolecko', 'lidar', 'deska'], tv: ['zdrojT', 'ledT', 'tcon', 'repro', 'deska'], kolo: ['pneu', 'brzda', 'baterie', 'motorK', 'plyn', 'svetlo', 'port', 'deska'] };
 const CENA_PRACE = { pneu: 350, motorK: 700, brzda: 250, plyn: 300, svetlo: 200, cerpadlo: 550, bojler: 650, sparka: 250, mlynek: 550, tesneni: 250, zdrojT: 600, ledT: 1200, tcon: 550, kartac: 100, bocni: 100, filtr: 80, saci: 600, kolecko: 450, lidar: 550, motor: 350, vrtule: 150, gps: 450, senzor: 500, korunka: 450, toner: 150, valecek: 400, pec: 650, trafo: 450, slot: 550, ovladac: 200, zdrojK: 700, ventK: 600, mech: 750, zdroj: 550, ram: 250, gpu: 350, disk: 400, chladic: 450, vent: 250, cmos: 250, cpu: 500, deska: 1300, displej: 800, baterie: 600, port: 800, kamera: 650, repro: 550, klavesnice: 1300, m2: 400, sodimm: 300, ventilator: 550, jack: 700 };
-const nabidkaPraci = typ => [...PRACE_KAT[typ].map(k => 'vymena:' + k), 'zapojeni', ...(['dron', 'hod', 'tv', 'kolo'].includes(typ) ? [] : ['cisteni']), ...(CHLAZENE[typ] ? ['pasta'] : []), ...(typ === 'retro' || typ === 'kava' ? [] : ['software']), ...(typ === 'tisk' ? ['papir'] : []), ...(typ === 'pc' || typ === 'retro' ? ['pajeni:kond'] : NOVE[typ] ? [] : ['pajeni:pojistka']), ...(typ === 'kon' ? ['pajeni:hdmi'] : [])];
+const nabidkaPraci = typ => [...PRACE_KAT[typ].map(k => 'vymena:' + k), 'zapojeni', ...(['dron', 'hod', 'tv', 'kolo'].includes(typ) ? [] : ['cisteni']), ...(CHLAZENE[typ] ? ['pasta'] : []), ...(typ === 'retro' || typ === 'kava' ? [] : ['software']), ...(typ === 'tisk' ? ['papir'] : []), ...(typ === 'pc' || typ === 'retro' ? ['pajeni:kond'] : NOVE[typ] ? [] : ['pajeni:pojistka']), ...(typ === 'kon' ? ['pajeni:hdmi'] : []), ...(['tel', 'ntb', 'kon', 'dron'].includes(typ) ? ['mikro'] : [])];
 function prace(z, op) {
   if (PRACE[op]) return { n: PRACE[op][0], prace: PRACE[op][1], dily: op === 'pajeni:hdmi' ? 190 : op.startsWith('pajeni') ? 35 : 0 };
   const kat = op.split(':')[1], id = SCHEMA[z.typ].find(p => p.kat === kat).id, d = dil(z, id) || kompatibilni(z, id)[0];
@@ -568,7 +579,7 @@ function nedostatky(z) {
     if (!e.in) { if (p.id === 'ram2' && z.jednaRam || p.id === 'kGpu' && z.bezGpu || p.cizi) continue; N('chybi', p.id, p.druh === 'sroub' || ['bok', 'krytK', 'kryt', 'viko', 'pasek', 'nadrzka', 'nadoba', 'ventZ', 'ventP'].includes(p.id) || p.druh === 'lepidlo' ? 1 : 2, [`Není na místě: ${t(p.n)}`, `Not in place: ${p.n[1]}`]); }
     else if (e.volny) N('volny', p.id, 2, [`Špatně sedí: ${t(p.n)}`, `Badly seated: ${p.n[1]}`]);
     if (p.cizi) { N('cizi', p.id, 2, ['Uvnitř je zaseknutý papír', 'Paper is jammed inside']); continue; }
-    if (p.kat && e.dil && e.stav !== 'ok') N('vadny', p.id, 2, [`Vadný díl: ${t(p.n)}`, `Faulty part: ${p.n[1]}`]);
+    if (p.kat && e.dil && e.stav === 'mikro') N('vadny', p.id, 2, ['Drobná závada na desce', 'A tiny fault on the board']); else if (p.kat && e.dil && e.stav !== 'ok') N('vadny', p.id, 2, [`Vadný díl: ${t(p.n)}`, `Faulty part: ${p.n[1]}`]);
   }
   if (chlazene(z) && z.pasta !== 'dobra') N('pasta', 'chladic', z.pasta === 'zadna' || z.pasta === 'malo' ? 2 : teplota(z) >= 90 ? 2 : 1, ['Teplovodivá pasta není v pořádku', 'Thermal paste is not right']);
   if (z.prach > .3) N('prach', KRYT[z.typ], z.typ === 'tisk' ? z.prach > .6 ? 2 : 1 : teplota(z) >= 90 ? 2 : 1, ['Uvnitř je prach', 'Dusty inside']);
@@ -595,7 +606,7 @@ function dalsiKrok0(z) {
   if (f('spina') && CISTI[z.typ]) { const c = CISTI[z.typ][0]; return je(z, c) ? bezProudu(c) || krokVen(z, c) : { akce: 'otri', id: c }; } if (f('cizi')) return bezProudu(f('cizi').id) || krokVen(z, f('cizi').id);
   if (f('spina')) return { akce: 'foukni', id: 'port' };
   let x = f('volny'); if (x) return bezProudu(x.id) || krokVen(z, x.id);
-  x = f('vadny'); if (x) { if (!je(z, x.id)) return { akce: 'vymen', id: x.id }; return bezProudu(x.id) || krokVen(z, x.id); }
+  x = f('vadny'); if (x) { if (!je(z, x.id)) return { akce: z.prvky[x.id].stav === 'mikro' ? 'mikro' : 'vymen', id: x.id }; return bezProudu(x.id) || krokVen(z, x.id); }
   x = f('koroze'); if (x) { const k = koliduje(z, 'deska').filter(i => prv(z, i).druh === 'odklop' || i === 'krytK'); return bezProudu('deska') || (k.length ? krokVen(z, k[0]) : { akce: 'otri', id: 'deska' }); }
   const kryt = KRYT[z.typ];
   if (f('prach')) return je(z, kryt) ? bezProudu(kryt) || krokVen(z, kryt) : { akce: 'foukni', id: chlazene(z) ? 'chladic' : 'valecek' };
@@ -649,7 +660,7 @@ function novaZakazka(S, vynut = {}) {
   const typ = vynut.typ || (vynut.zavada && zavada(vynut.zavada).typ) || vyber(typy), k = zakaznik(vynut.povaha);
   if (typ === 'stavba') { const m = Object.keys(UCELY).filter(x => x !== 'max' || l >= 6).filter(x => !['strih', 'stream'].includes(x) || l >= 5), ucel = vynut.ucel || vyber(m), u = UCELY[ucel]; const barva = u.rgb && vyber(['modra', 'cervena', 'zelena', 'fialova', 'bila']); if (barva) k.b = BARVY_RGB[barva].n;
     return { id: citac++, typ, k, ucel, barva, rec: vyber(u.rec), ahoj: vyber(POVAHY[k.povaha].ahoj.slice(0, 1)), rozpocet: Math.round(mezi(...u.rozpocet) / 100) * 100, stav: 'novy', den: S.den, termin: S.den + 4, zapis: [], z: null }; }
-  const mozne = ZAVADY.filter(x => x.typ === typ && x.lvl <= Math.max(1, l - (OD_UROVNE[typ] ? OD_UROVNE[typ] - 1 : 0)) && !(S.posledni || []).includes(x.id)), seznam = mozne.length ? mozne : ZAVADY.filter(x => x.typ === typ && x.lvl === 1);
+  const mozne = ZAVADY.filter(x => x.typ === typ && (!x.mik || S.vyl.mikroskop) && x.lvl <= Math.max(1, l - (OD_UROVNE[typ] ? OD_UROVNE[typ] - 1 : 0)) && !(S.posledni || []).includes(x.id)), seznam = mozne.length ? mozne : ZAVADY.filter(x => x.typ === typ && x.lvl === 1 && !x.mik);
   let s = R.n() * seznam.reduce((a, x) => a + x.vaha, 0), f = seznam.find(x => (s -= x.vaha) < 0) || seznam[0]; if (vynut.zavada) f = zavada(vynut.zavada);
   const z = nove(typ, l); f.uprav(z); if (chlazene(z) && f.op[0] !== 'cisteni') z.prach = mezi(0, .3);
   S.posledni = [f.id, ...(S.posledni || [])].slice(0, 5);
@@ -669,7 +680,7 @@ function hodnoceni(zk, S) {
   if (S.den > zk.termin) { h -= 1; d.push(['Pozdě hotovo', 'Finished late']); }
   if (zk.reklamace) { h -= 1; d.push(['Napoprvé to nefungovalo', 'It did not work the first time']); }
   const q = Object.values(zk.z.prvky).filter(e => e.novy && e.dil).map(e => DILY[e.dil].q); if (q.length && Math.min(...q) === 1) { h -= .5; d.push(['Levné díly', 'Cheap parts']); } else if (q.some(x => x === 3)) { h += .5; d.push(['Kvalitní díly', 'Quality parts']); }
-  if (S.vyl.kavovar) h += .25;
+  if (S.vyl.kavovar) h += .25; if (zk.mikroQ !== undefined) { if (zk.mikroQ < .75) { h -= .5; d.push(['Spoje na desce nejsou moc hezké', 'The joints on the board are not pretty']); } else if (zk.mikroQ > .92) { h += .5; d.push(['Práce jako od hodináře', 'Work like a watchmaker’s']); } }
   return { h: Math.round(omez(h, 1, 5) * 2) / 2, d };
 }
 const plnych = S => S.zakazky.filter(z => !z.zavod).length;

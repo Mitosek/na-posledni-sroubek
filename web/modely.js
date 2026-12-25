@@ -7,7 +7,7 @@ const M = (() => {
   const sum = (klic, sila = 60, opak = [2, 2], tahy = false) => { const x = textura('sum' + klic, 256, 256, (g, w, h) => { const d = g.createImageData(w, h); for (let i = 0; i < d.data.length; i += 4) { const v = 128 + (Math.random() - .5) * sila; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } g.putImageData(d, 0, 0); if (tahy) { g.globalAlpha = .5; g.drawImage(g.canvas, 0, 0, w, h, -w * 6, 0, w * 14, h); g.globalAlpha = 1; } }, opak); x.colorSpace = T3.NoColorSpace; return x; };
   const m = (klic, color, roughness, metalness, o = {}) => c[klic] ||= new T3.MeshStandardMaterial({ color, roughness, metalness, ...o });
   return {
-    c, m, textura, platno, sum,
+    zapomen: k => { tex[k]?.dispose(); delete tex[k]; }, c, m, textura, platno, sum,
     ocel: m('ocel', 0xc9cdd0, .32, .95), hlinik: m('hlinik', 0xd4d8da, .42, .85, { roughnessMap: sum('al', 70, [1, 1], true) }), cerny: m('cerny', 0x15171a, .55, .1), plast: m('plast', 0x24272b, .62, .05), sedy: m('sedy', 0x4b5157, .5, .3),
     med: m('med', 0xc9784a, .28, .95), zlato: m('zlato', 0xd9ae55, .25, .95), bily: m('bily', 0xe9ebec, .5, .05), guma: m('guma', 0x0e0f11, .9, 0), cin: m('cin', 0xb8bcbf, .4, .8), cip: m('cip', 0x1b1d20, .45, .15), zluty: m('zluty', 0xe2b01c, .5, .1), cerveny: m('cerveny', 0xb3262a, .5, .1), modry: m('modry', 0x2560a8, .5, .1),
     sklo: c.sklo = new T3.MeshPhysicalMaterial({ color: 0x20262b, roughness: .05, metalness: 0, transparent: true, opacity: .34, side: T3.DoubleSide, depthWrite: false }),

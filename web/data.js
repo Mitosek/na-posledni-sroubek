@@ -130,6 +130,7 @@ const VYLEPSENI = [
   { id: 'esd', sk: 0, cena: 990, n: ['Antistatická podložka', 'Antistatic mat'], p: ['Náramek už nemusíš nasazovat, statika dílům neublíží.', 'No wrist strap needed, static can no longer harm parts.'] },
   { id: 'podlozka', sk: 0, cena: 2400, n: ['Nahřívací podložka', 'Heating pad'], p: ['Prohřeje mobil přesně na 85 °C a nepřepálí ho.', 'Warms phones to exactly 85 °C and never overheats them.'] },
   { id: 'stanice', sk: 0, cena: 2900, n: ['Pájecí stanice', 'Soldering station'], p: ['Drží teplotu, zelené pásmo při pájení je skoro dvakrát širší.', 'Holds its temperature, the green zone is almost twice as wide.'] },
+  { id: 'mikroskop', sk: 0, cena: 16900, n: ['Mikroskop', 'Microscope'], p: ['Otevře těžké opravy na čipech. Zkraty, uvolněné čipy a přerušené cesty, které jinde odmítli. Platí se za ně nejvíc.', 'Unlocks hard chip repairs: shorts, loose chips and broken traces others turned down. They pay the most.'] },
   { id: 'ultrazvuk', sk: 0, cena: 4900, n: ['Ultrazvuková čistička', 'Ultrasonic cleaner'], p: ['Korozi po vodě vyčistí najednou a beze zbytku.', 'Removes water corrosion in one go.'] },
   { id: 'termo', sk: 0, cena: 5900, n: ['Termokamera', 'Thermal camera'], p: ['Při zkoušce ukáže nejteplejší místo a napoví, kde je závada.', 'Shows the hottest spot during tests and hints at the fault.'] },
   { id: 'regal', sk: 1, cena: 1200, n: ['Větší regál', 'Bigger shelf'], p: ['Místo na 5 zakázek místo 3.', 'Room for 5 jobs instead of 3.'] },

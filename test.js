@@ -7,7 +7,7 @@ function proved(z, k) {
   else if (k.akce === 'dovnitr') { a(!L.koliduje(z, k.id).length && !L.chybiPod(z, k.id).length); a(!e, `vkládání do nebezpečí: ${k.id} ${e && e.v[0]}`); L.vloz(z, k.id); }
   else if (k.akce === 'vymen') { const d = L.standard(z, k.id); a(d, 'není náhrada ' + k.id); L.vymen(z, k.id, d.id); }
   else if (k.akce === 'foukni') { z.prach = 0; z.spina = false; } else if (k.akce === 'otri') { if (z.spina) z.spina = false; else if (z.koroze) z.koroze = 0; else z.pasta = 'zadna'; }
-  else if (k.akce === 'pasta') z.pasta = 'dobra'; else if (k.akce === 'software') { a(L.zapni(z).dosel >= 2, 'software bez obrazu'); z.sw = 'ok'; } else a.fail(k.akce);
+  else if (k.akce === 'pasta') z.pasta = 'dobra'; else if (k.akce === 'software') { a(L.zapni(z).dosel >= 2, 'software bez obrazu'); z.sw = 'ok'; } else if (k.akce === 'mikro') { z.prvky[k.id].stav = 'ok'; delete z.mikro; } else a.fail(k.akce);
 }
 const oprav = (z, max = 260) => { let n = 0; for (let k; (k = L.dalsiKrok(z)); n++) { a(n < max, 'zacyklení ' + JSON.stringify(k)); proved(z, k); } return n; };
 const S = L.novaHra(), delky = {};
@@ -39,3 +39,5 @@ for (const f of L.ZAVADY) for (const r of [...f.rec, f.rada]) { a.equal(r.length
 // Přetaktování: s dost napětím drží, bez něj padá, a voda chladí líp než vzduch
 { const s = { skrin: 'skrin-2', deska: 'deska-6', cpu: 'cpu-6', chladic: 'voda-2', ram: 'ram-rgb5', gpu: 'gpu-titan', disk: 'disk-4', zdroj: 'zdroj-4', vent: 'vent-rgb' }; a.deepEqual(L.kontrolaSestavy(s), []); const z = L.pcZeSestavy(s); oprav(z); const z0 = L.skoreZ(z); z.oc = 18; z.mv = 0; a.equal(L.zapni(z).obraz, 'modra'); z.mv = L.potrebaMv(z); a.equal(L.zapni(z).dosel, 3); a(L.skoreZ(z) > z0 * 1.08, 'takt přidá'); const v = L.teplota(z); z.prvky.chladic.dil = 'chladic-3'; a(L.teplota(z) > v + 5); console.log('závod', z0, 'přetaktováno 18 %', L.zapni({ ...z }).dosel, 'mV', z.mv, 'teplota voda', v, 'soupeři', [6, 13, 20, 41].map(d => L.souperi(d).map(x => x.skore).join('/')).join(' '), 'max', Math.max(...Array.from({ length: 31 }, (_, oc) => { z.prvky.chladic.dil = 'voda-2'; z.oc = oc; z.mv = L.potrebaMv(z); return L.zapni(z).zhasne ? 0 : L.skoreZ(z); }))); a.equal(L.vysledekZavodu(6, 99999).misto, 1); }
 console.log('OK, kroků na závadu:', JSON.stringify(delky));
+// Všechny skripty sdílejí jeden prostor: žádné jméno nesmí být dvakrát
+{ const fs = require('fs'), vm = require('vm'), h = fs.readFileSync(__dirname + '/web/index.html', 'utf8'), s = [...h.matchAll(/<script src="([^"]+)"/g)].map(m => m[1]).filter(f => f !== 'three.js'), jm = {}; new vm.Script(s.map(f => fs.readFileSync(__dirname + '/web/' + f, 'utf8')).join('\n;\n')); for (const f of s) for (const m of fs.readFileSync(__dirname + '/web/' + f, 'utf8').matchAll(/^(?:async )?function (\w+)/gm)) { if (jm[m[1]]) throw Error(`funkce ${m[1]} je v ${jm[m[1]]} i ${f}`); jm[m[1]] = f; } console.log('OK jména', s.length, 'skriptů'); }
