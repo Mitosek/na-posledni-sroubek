@@ -70,6 +70,17 @@ const POPIS = {
   zdrojT: ['Mění 230 V na 12 V pro desku a 48 V pro podsvícení.', 'Turns 230 V into 12 V for the board and 48 V for the backlight.', 'Televize je úplně mrtvá, nesvítí ani kontrolka.', 'The TV is completely dead, not even the standby light.'],
   tcon: ['Rozděluje obraz do řádků a sloupců panelu.', 'Splits the picture into the rows and columns of the panel.', 'Svislé barevné pruhy nebo rozsypaná polovina obrazu.', 'Vertical coloured stripes, or half of the picture scrambled.'],
   ledT: ['Pásky LED za panelem. Panel sám nesvítí, jen propouští jejich světlo.', 'LED strips behind the panel. The panel itself makes no light, it only lets theirs through.', 'Zvuk hraje a obraz je černý. Pod baterkou je ale slabě vidět.', 'Sound plays but the picture is black. With a torch you can just make it out.'],
+  akuA: ['Startuje motor a drží elektriku, když auto stojí. Uvnitř je kyselina.', 'Starts the engine and powers the electrics while the car is parked. There is acid inside.', 'Startér jen cvakne nebo se nestane nic. Pod 12 V je vybitá.', 'The starter only clicks, or nothing happens. Below 12 V it is flat.'],
+  pojA: ['Kousek plastu s drátkem, který se při zkratu přepálí, aby neshořely kabely.', 'A bit of plastic with a wire that burns out in a short so the cables do not.', 'Přestane jít víc věcí najednou. Drátek uvnitř je přerušený.', 'Several things stop working at once. The wire inside is broken.'],
+  zarA: ['Svítí na cestu. Skla se nedotýkej prsty, mastnota ji zničí.', 'Lights the road. Do not touch the glass, grease from fingers kills it.', 'Jedna strana je tmavá. Vlákno je přetržené a sklo zčernalé.', 'One side is dark. The filament is broken and the glass has gone black.'],
+  alt: ['Malá elektrárna, kterou točí motor. Za jízdy dobíjí baterii.', 'A small power plant spun by the engine. It charges the battery while driving.', 'Svítí červená kontrolka baterie a nová baterie se pořád vybíjí.', 'The red battery light is on and even a new battery keeps going flat.'],
+  radio: ['Přijímá stanice, zesiluje zvuk a posílá ho do reproduktorů.', 'Receives stations, amplifies the sound and sends it to the speakers.', 'Zásuvka 12 V jde, ale rádio mlčí.', 'The 12 V socket works but the radio is silent.'],
+  budik: ['Ukazuje rychlost, otáčky, palivo a kontrolky.', 'Shows speed, revs, fuel and warning lights.', 'Auto jede, ale ručičky stojí.', 'The car drives but the needles stand still.'],
+  batKl: ['Napájí vysílač v klíčku. Vydrží zhruba dva roky.', 'Powers the transmitter in the key. It lasts about two years.', 'Auto na tlačítko nereaguje. Pomůže nová CR2032.', 'The car ignores the button. A new CR2032 fixes it.'],
+  ramR: ['Plastový rámeček, který jen zakrývá šroubky rádia.', 'A plastic frame that only hides the radio screws.', 'Nekazí se, jen praská, když se páčí silou.', 'It does not fail, it only cracks when forced.'],
+  vicKl: ['Zadní strana klíčku. Drží na západkách.', 'The back of the key. Held by clips.', 'Nekazí se, jen se rozklepe.', 'It does not fail, it just gets loose.'],
+  'auto:deska': ['Mozek auta. Hlídá motor, světla i dobíjení a zapisuje chyby.', 'The brain of the car. Watches the engine, lights and charging, and logs faults.', 'Auto je mrtvé, i když je baterie nabitá.', 'The car is dead even with a full battery.'],
+  'auto:kryt': ['Zakrývá motor. Otevírá se páčkou u volantu.', 'Covers the engine. It opens with a lever by the steering wheel.', 'Nekazí se. Před jízdou zkontroluj, že zaklapla.', 'It does not fail. Check it clicked shut before driving.'],
   pneu: ['Guma naplněná vzduchem. Tlumí nerovnosti a drží na silnici.', 'Rubber filled with air. It softens bumps and grips the road.', 'Je prázdná. Hledej hřebík nebo střep.', 'It is flat. Look for a nail or a shard of glass.'],
   motorK: ['Elektromotor je schovaný přímo uvnitř kola. Zvenku na něm drží pneumatika.', 'The electric motor is hidden right inside the wheel. The tyre sits around it.', 'Všechno svítí, ale kolo se netočí.', 'Everything lights up but the wheel does not turn.'],
   brzda: ['Dva kousky tvrdého materiálu, které sevřou brzdový kotouč. Časem se obrousí.', 'Two pieces of hard material that squeeze the brake disc. They wear down over time.', 'Brzda píská, nebo skoro nebrzdí. Destičky jsou sjeté na kov.', 'The brake squeals or barely holds. The pads are worn to the metal.'],
@@ -93,6 +104,9 @@ const MISTA_NA = [
   ['kava', 'tryska', ['Výtok kávy', 'Coffee spout'], ['Tudy teče hotová káva do hrnku.', 'The finished coffee flows through here into the cup.'], [1, .95, -.2]],
   ['kava', 'miska', ['Odkapávací miska', 'Drip tray'], ['Zachytí, co ukápne mimo. Vylévej ji každý den.', 'Catches the drips. Empty it every day.'], [1, .95, 1.2]],
   ['vys', 'vpredu', ['Přední kolečko', 'Front caster'], ['Volně se otáčí a drží předek vysavače nad zemí.', 'Swivels freely and keeps the front off the floor.'], [0, .98, 1.5]],
+  ['auto', 'volant', ['Volant', 'Steering wheel'], ['Otáčí předními koly. Uprostřed je klakson.', 'Turns the front wheels. The horn is in the middle.'], [-.55, 1.32, .5]],
+  ['auto', 'startovka', ['Zásuvka 12 V', '12 V socket'], ['Dřív zapalovač, dnes nabíječka na mobil. Má společnou pojistku s rádiem.', 'Once a cigarette lighter, now a phone charger. It shares a fuse with the radio.'], [-.32, .9, -.28]],
+  ['auto', 'motorA', ['Motor', 'Engine'], ['Pohání auto i alternátor. Dokud neběží, bere všechno proud jen z baterie.', 'Drives the car and the alternator. Until it runs, everything lives off the battery.'], [1.15, 1.0, 0]],
   ['tv', 'panel', ['Obrazový panel', 'Picture panel'], ['Leží teď obrazem dolů. Je to nejdražší díl televize a prasklý se nevyplatí měnit.', 'It is lying face down now. It is the most expensive part, and a cracked one is not worth replacing.'], [2.0, .2, .1]],
   ['pc', 'skrin', ['Skříň', 'Case'], ['Plechová krabice, ke které je všechno přišroubované.', 'The metal box everything is screwed to.'], [0, .5, 0]]
 ];
@@ -130,9 +144,10 @@ const NARADI_K = {
 const POZOR = {
   sit: ['Uvnitř je zdroj na 230 V, který umí dát ránu i po vytažení ze zásuvky. Doma ho neotvírej.', 'Inside is a 230 V supply that can shock you even after it is unplugged. Do not open it at home.'],
   bat: ['Lithiovou baterii nikdy nepropichuj, neohýbej a neotvírej. Umí začít hořet.', 'Never puncture, bend or open a lithium battery. It can catch fire.'],
+  auto: ['Hra je zjednodušená. Na skutečném autě nech brzdy, airbagy a cokoli, čím si nejsi jistý, na autoservisu.', 'The game is simplified. On a real car leave brakes, airbags and anything you are unsure about to a garage.'],
   kolo: ['Baterii koloběžky doma neotvírej, je v ní dost energie na požár. Po každé opravě brzd jeď nejdřív pomalu a mimo silnici.', 'Do not open a scooter battery at home, it holds enough energy to start a fire. After any brake repair, ride slowly and off the road first.']
 };
-const pozorK = typ => POZOR[typ === 'kolo' ? 'kolo' : SIT[typ] ? 'sit' : 'bat'];
+const pozorK = typ => POZOR[typ === 'kolo' || typ === 'auto' ? typ : SIT[typ] ? 'sit' : 'bat'];
 // Slova, která lidi píšou, ale v příznacích nejsou
 const JINAK = [[/nestane vůbec nic/, 'nejde zapnout nezapne se mrtvy nereaguje nesviti dead will not turn on'], [/displej zůstane černý|obraz není|obraz je černý/, 'cerna obrazovka nesviti tma black screen'], [/nenabíjí/, 'nabijeni nabijecka charging'], [/prasklý/, 'rozbity displej sklo praskly broken cracked screen'], [/hlučné/, 'huci hluk hlasity noisy loud'], [/teplotě|°C/, 'prehriva hreje horky vypina overheating hot'], [/vybila|30 %/, 'nevydrzi baterka vydrz dojezd battery'], [/pneumatika/i, 'defekt kolo guma puncture flat'], [/zvuk/, 'nehraje ticho reproduktor sound'], [/okna s výhrou/, 'virus reklamy pomaly pop up'], [/pípá|pípne/i, 'pipani beep']];
 

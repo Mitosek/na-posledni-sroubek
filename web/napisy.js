@@ -1,7 +1,7 @@
 // Nápisy kreslené přímo do 3D scény: česky → anglicky. Textura, ve které takový nápis je, se při změně jazyka překreslí (M.preloz).
 const NAPISY = {
   // Obchod a výloha
-  'ZAVŘENO': 'CLOSED', 'OTEVŘENO': 'OPEN', 'NA POSLEDNÍ ŠROUBEK': 'THE LAST SCREW', 'opravy počítačů, mobilů a konzolí': 'PC, phone and console repairs', 'SEM S PACIENTEM': 'PATIENTS GO HERE', 'Dobrý den': 'Hello',
+  'ZAVŘENO': 'CLOSED', 'OTEVŘENO': 'OPEN', 'NA POSLEDNÍ ŠROUBEK': 'THE LAST SCREW', 'opravy počítačů, mobilů a konzolí': 'PC, phone and console repairs', 'SEM S PACIENTEM': 'PATIENTS GO HERE', 'Dobrý den': 'Hello', 'GARÁŽ': 'GARAGE', 'klíče na háček': 'keys on the hook', 'ŽIHADLO 1.2': 'STINGER 1.2',
   'PŘILOŽTE': 'TAP YOUR', 'KARTU': 'CARD', 'VÍTEJTE': 'WELCOME', 'OPRAVIT': 'FIX IT', 'JE LEPŠÍ NEŽ VYHODIT': 'DO NOT BIN IT', 'LIMONÁDA': 'LEMONADE', 'DRON KURÝR': 'DRONE COURIER', 'VLOŽ MINCI': 'INSERT COIN',
   // Dílna
   'SERVIS': 'SERVICE', 'CHRÁNĚNÁ PLOCHA': 'PROTECTED AREA', 'SBÍRKA': 'COLLECTION', 'OPRAVNA': 'REPAIRS', 'MĚSTSKÝ TURNAJ': 'CITY TOURNAMENT', 'ZLATÁ': 'GOLD', 'EDICE 1989': '1989 EDITION', 'CERTIFIKÁT': 'CERTIFICATE', 'bezpečný servis': 'safe repair shop',
