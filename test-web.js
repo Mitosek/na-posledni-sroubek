@@ -11,7 +11,7 @@ const srv = http.createServer((q, r) => { try { const f = path.join(__dirname, '
       window.proved = k => { const z = W.z; if (k.akce === 'vymen') { vymen(z, k.id, standard(z, k.id).id); W.postavZnovu(k.id); return; } if (k.akce === 'software') { z.sw = 'ok'; z.zmen++; return; } const id = k.akce === 'foukni' && k.id === 'port' ? 'port_ven' : k.id;
         if (k.akce === 'foukni' && k.id === 'port') { W.vezmi('vzduch'); const o = []; W.sada.koren.traverse(x => x.userData.port && o.push(x)); if (!o.length) throw Error('port není'); W.najet = { id }; W.zacniDrzet(id); W.pohnul = false; kroky(1.8); W.pustDrzeni(); return; }
         if (k.akce === 'foukni') { W.vezmi('vzduch'); W.zacniDrzet(z.typ === 'pc' ? 'chladic' : 'ventilator'); W.pohnul = false; kroky(2.6); W.pustDrzeni(); return; }
-        if (k.akce === 'otri') { W.vezmi('hadrik'); W.zacniDrzet(id); kroky(3.4); W.pustDrzeni(); return; } if (k.akce === 'pasta') { W.vezmi('pasta'); W.zacniDrzet(id); kroky(.75); W.pustDrzeni(); return; }
+        if (k.akce === 'otri') { W.vezmi(CISTI[z.typ]?.[0] === id ? CISTI[z.typ][1] : 'hadrik'); W.zacniDrzet(id); kroky(3.4); W.pustDrzeni(); return; } if (k.akce === 'pasta') { W.vezmi('pasta'); W.zacniDrzet(id); kroky(.75); W.pustDrzeni(); return; }
         if (prv(z, id).druh === 'pajene') { W.vezmi('pajka'); W.zacniDrzet(id); kroky(1.25); W.pustDrzeni(); return; } if (prv(z, id).druh === 'lepidlo' && k.akce === 'ven' && W.teplo < 70) { W.vezmi('horko'); W.zacniDrzet('zaves'); for (let i = 0; i < 400 && W.teplo < 85; i++) W.snimek(.02); W.pustDrzeni(); }
         W.vezmi(W.vhodny(id) === 'hadrik' || W.vhodny(id) === 'pasta' ? prv(z, id).nastroj : W.vhodny(id)); W.udelej(id); }; }); return p; };
   const casti = {
