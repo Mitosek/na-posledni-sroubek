@@ -47,7 +47,7 @@ function vytvorPracoviste(D, H) {
   };
   W.uklid = () => { W.vypni(true); W.drz = null; Object.keys(obsazeno).forEach(k => delete obsazeno[k]); pohyby.length = 0; if (koren) { duchove.removeFromParent(); koren.removeFromParent(); zlikviduj(koren); } zlikviduj(stul); stul.clear(); tacek?.removeFromParent(); zlikviduj(tacek); zvyrazni(null); W.najet = null; sada = z = zk = koren = null; H.ukazatel(null); };
   function obnovVzhled() {
-    sada.prachy.forEach(p => { p.visible = z.prach > .08 && (!p.userData.drzi || je(z, p.userData.drzi)) && (z.typ === 'pc' || !je(z, KRYT[z.typ])); }); if (z.typ === 'ntb' && je(z, 'chladic')) obj('chladic').scale.y = je(z, 'kryt') ? .3 : 1; matPrach().opacity = Math.min(1, z.prach * 1.15);
+    sada.prachy.forEach(p => { p.visible = z.prach > .08 && (!p.userData.drzi || je(z, p.userData.drzi)) && (z.typ === 'pc' || !je(z, KRYT[z.typ])); });  matPrach().opacity = Math.min(1, z.prach * 1.15);
     const spk = CISTI[z.typ] && obj(CISTI[z.typ][0])?.userData.spina; if (spk) { spk.visible = z.spina; if (spk.material) spk.material.opacity = W.stirani ?? 1; else spk.scale.setScalar(.6 + .4 * (W.stirani ?? 1)); } const kor = obj('deska')?.userData.koroze; if (kor) { kor.visible = z.koroze > .05; kor.material.opacity = Math.min(1, z.koroze); }
     const pa = (z.typ === 'pc' ? obj('cpu') : chlazene(z) ? obj('deska') : null)?.userData.pasta; if (pa) { const b = !je(z, 'chladic'); pa.s.visible = b && z.pasta === 'stara'; pa.s.material.opacity = W.stirani ?? 1; const m = W.davka ?? { dobra: .5, malo: .2, moc: .95 }[z.pasta] ?? 0; pa.n.visible = b && z.pasta !== 'stara' && z.pasta !== 'zadna' || W.davka > 0; const r = pa.w * (.1 + m * .5); pa.n.scale.set(r, r * .45, r); }
   }
@@ -181,7 +181,8 @@ function vytvorPracoviste(D, H) {
   }
 
   // ---------- Snímek ----------
-  W.snimek = dt => {
+  W.snimek = dt => { if (z && sada && z.typ === 'ntb') for (const [id, k] of Object.entries(sada.kusy)) if (k.o && !k.virt && !['kryt', 'displej', 'klavesnice', 'ventilator', 'jack'].includes(id) && !/^sV/.test(id) && je(z, id)) k.o.visible = !je(z, 'kryt');   // pod zavřeným krytem nic neprosvítá
+   
     for (let i = pohyby.length - 1; i >= 0; i--) { const p = pohyby[i]; p.t += dt / p.T; const u = Math.min(1, p.t), s = u < .5 ? 2 * u * u : 1 - (2 - 2 * u) ** 2 / 2; if (p.osa) p.o.rotation[p.osa] = p.a + (p.b - p.a) * s; else if (p.osaP) p.o.position[p.osaP] = p.a + (p.b - p.a) * s; else { p.o.position.lerpVectors(p.a, p.b, s); p.o.position.y += Math.sin(u * PI) * p.oblouk * (z ? MERIT[z.typ] : 1); p.o.quaternion.slerpQuaternions(p.qa, p.qb, s); } if (u >= 1) { pohyby.splice(pohyby.indexOf(p), 1); p.hotovo?.(); } }
     for (let i = castice.length - 1; i >= 0; i--) { const c = castice[i]; c.t -= dt; c.v.y -= c.tihy * dt; c.o.position.addScaledVector(c.v, dt); c.o.scale.multiplyScalar(1 + dt * (c.tihy < 0 ? .9 : -1)); c.mat.opacity = Math.min(1, c.t * 2); if (c.t <= 0) { c.o.removeFromParent(); castice.splice(i, 1); } }
     if (!H.ucebni) RGB.tik(W.test?.cas || 0, z?.rgb, !!(W.test?.zap && W.test.cas > .4 && W.test.r.toci && z?.typ === 'pc'));
