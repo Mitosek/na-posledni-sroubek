@@ -17,6 +17,7 @@ Otevři `web/index.html` v prohlížeči. Nic se neinstaluje, hra potřebuje jen
 | `verze-4` | prodej zboží, příprodej, e-shop, vlastní značka, obtížnost, úprava nábytku a dílny |
 | `verze-5` | pobočky, zaměstnanci s pohovory, mapa města, dodávka a výjezdy |
 | `verze-6` | servisní příručka s videonávody, kávovar, vysavač, televize a koloběžka, rady k novinkám, ovládání na telefonu |
+| `verze-7` | hratelný automat, soupeř FixPoint se souboji, mikroskop, vlastní vynálezy |
 
 Každá nová verze vzniká ve vlastní větvi `verze-N`. Když se něco pokazí, stačí se vrátit k předchozí.
 
@@ -29,6 +30,8 @@ Každá nová verze vzniká ve vlastní větvi `verze-N`. Když se něco pokazí
 - `web/firma.js`, `web/mapa.js`, `web/prostredi.js` pobočky, zaměstnanci, mapa a výhledy z výlohy
 - `web/modely.js`, `web/nova.js`, `web/nova2.js`, `web/sbirka3d.js` 3D modely
 - `web/kniha.js` obsah příručky, hledání a kroky videonávodů, `web/prirucka.js` její okno a 3D prohlížeč
+- `web/automat.js` hra na automatu, `web/mikro.js` mikroskop
+- `web/souper.js` FixPoint, `web/vynalezy.js` a `web/vynalezy3d.js` vynálezy a skládačka
 - `web/rady.js` rady k novinkám, `web/mobil.css` rozložení pro telefon
 - `web/obchod.js`, `web/zazemi.js`, `web/zarizeni.js`, `web/dilna.js` prodejna, náměstí a dílna
 - `web/lide.js` zákazníci
