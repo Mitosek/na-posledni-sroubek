@@ -111,3 +111,6 @@ body[data-kv="1"]:not(.foto) #platno{filter:contrast(1.07) saturate(1.1)}
 /* První den: kroky a blikající tlačítko */
 .krU{grid-column:1/-1;display:grid;gap:6px}.krU b{font-size:15px;color:#24507f}.krU i{display:flex;gap:5px}.krU u{flex:1;height:6px;border-radius:3px;background:#0002}.krU u.ok{background:#3c8f6a}.krU u.ted{background:#f0c419}
 .uciT{position:relative;outline:3px solid #f0c419;outline-offset:3px;animation:uciB .8s ease-in-out infinite alternate}@keyframes uciB{to{outline-offset:7px;outline-color:#f0c41966}}@media(prefers-reduced-motion:reduce){.uciT{animation:none}}#kancelar .zamc{margin:12px 10px;font-size:14px;line-height:1.3;opacity:.6}
+
+#akceP:not(:empty){position:fixed;left:14px;bottom:18px;z-index:4;display:grid;gap:9px;width:max-content;max-width:60vw}#akceP button{min-height:48px;padding:9px 18px}body.uvod #akceP,body.stehuji #akceP,body.kniha #akceP,body.vecer #akceP,body.foto #akceP{display:none}.navysku #akceP{left:10px;top:108px;bottom:auto}.nizky #akceP{bottom:10px}#navod.pult:not(:empty)~#akceP{bottom:140px}
+#okno.siroke>div{width:min(860px,95vw)}#okno.siroke h3{margin:6px 0 0}

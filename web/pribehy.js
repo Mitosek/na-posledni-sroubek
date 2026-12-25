@@ -61,9 +61,9 @@ const UDALOSTI = [
   { id: 'burza', vaha: 2, lvl: 2, n: ['Bleší trh na náměstí', 'Flea market on the square'], p: ['V bazaru je dnes víc rozbitých kusů a za lepší ceny. Prý se tam objevil i vzácný procesor.', 'More broken items on the flea market today, at better prices. Someone even spotted a rare processor.'], ef: { bazar: 1 } }
 ];
 const udalost = S => S.udal?.den === S.den ? UDALOSTI.find(u => u.id === S.udal.id) : null;
-function efekty(S) { const u = udalost(S), e = { zak: 1, spr: 1, dily: 1, trp: 1, k: 1, kuryr: true, ...(S.udal?.letaky ? {} : u?.ef) }; if (S.reklama >= S.den) e.zak *= 1.5; if (typeof svatekDne === 'function' && svatekDne(S.den)) { e.zak *= 1.12; e.spr *= svatekDne(S.den) === 'vanoce' ? 1.6 : 1.25; } if (typeof zakSouper === 'function' && S.souper) e.zak *= zakSouper(S, kde(S)); if (S.sleva) e.dily *= 1 - S.sleva; if (typeof OBTIZNOST !== 'undefined') { const o = OBTIZNOST[S.obt ?? 0]; e.k *= o.rozp; e.trp *= o.trp; e.spr *= o.spr; e.dily *= o.dily; } return typeof efektyBytu === 'function' ? efektyBytu(S, e) : e; }
+function efekty(S) { const u = udalost(S), e = { zak: 1, spr: 1, dily: 1, trp: 1, k: 1, kuryr: true, ...(S.udal?.letaky ? {} : u?.ef) }; if (S.reklama >= S.den) e.zak *= 1.5; if (S.noc) e.spr *= 1.4; if (typeof svatekDne === 'function' && svatekDne(S.den)) { e.zak *= 1.12; e.spr *= svatekDne(S.den) === 'vanoce' ? 1.6 : 1.25; } if (typeof zakSouper === 'function' && S.souper) e.zak *= zakSouper(S, kde(S)); if (S.sleva) e.dily *= 1 - S.sleva; if (typeof OBTIZNOST !== 'undefined') { const o = OBTIZNOST[S.obt ?? 0]; e.k *= o.rozp; e.trp *= o.trp; e.spr *= o.spr; e.dily *= o.dily; } return typeof efektyBytu === 'function' ? efektyBytu(S, e) : e; }
 function losujUdalost(S) { if (S.den < 3 || S.udal && S.den - S.udal.den < 2 || R.n() > .62) return null; const o = obdobi(S.den), l = uroven(S), m = UDALOSTI.filter(u => (!u.obd || u.obd.includes(o)) && l >= (u.lvl || 1) && (!u.kdyU || u.kdyU(S)) && !(S.udalPosl || []).includes(u.id)); if (!m.length) return null; let s = R.n() * m.reduce((a, u) => a + u.vaha, 0); const u = m.find(u => (s -= u.vaha) < 0) || m[0]; S.udal = { id: u.id, den: S.den, ...(u.cas?.() || {}), ...(u.navsteva ? { prijde: Math.round(mezi(620, 780)) } : {}) }; S.udalPosl = [u.id, ...(S.udalPosl || [])].slice(0, 4); return u; }
-const bezProuduTed = S => { const u = S.udal; return !!(u && u.id === 'proud' && u.den === S.den && S.cas >= u.od && S.cas < u.do); };
+const bezProuduTed = S => { const u = S.udal; return !!S.noc?.tma || !!(u && u.id === 'proud' && u.den === S.den && S.cas >= u.od && S.cas < u.do); };
 const cenaDilu = (S, id) => Math.round(DILY[id].cena * efekty(S).dily);
 
 // Otázky inspektora: [otázka, správně, dvě špatné, proč]
@@ -109,6 +109,9 @@ const SBIRKA = {
 };
 const ziskej = (S, id) => { if (S.volna || (S.sbirka ||= []).includes(id)) return false; S.sbirka.push(id); return true; };
 const USPECHY = [
+  { id: 'detektiv', n: ['Detektiv', 'Detective'], p: ['Vyřeš 4 záhadné balíky napoprvé.', 'Solve 4 mystery parcels on the first try.'], ma: S => [S.stat.detektiv || 0, 4] },
+  { id: 'sova', n: ['Noční sova', 'Night owl'], p: ['Odpracuj 5 nočních směn.', 'Work 5 night shifts.'], ma: S => [S.stat.noci || 0, 5] },
+  { id: 'kladivko', n: ['Pod kladívkem', 'Under the hammer'], p: ['Vydraž 8 kusů.', 'Win 8 auction lots.'], ma: S => [S.stat.vydrazeno || 0, 8] },
   { id: 'ridic', n: ['Hladká jízda', 'Smooth driver'], p: ['Dojeď 5× k zákazníkovi bez nehody a bez pokuty.', 'Reach 5 customers without a crash or a fine.'], ma: S => [S.stat.hladce || 0, 5] },
   { id: 'poklady', n: ['Bystré oko', 'Sharp eye'], p: ['Najdi 9 věcí schovaných o svátcích.', 'Find 9 things hidden during holidays.'], ma: S => [S.stat.poklady || 0, 9] },
   { id: 'fotky', n: ['Zachránce vzpomínek', 'Memory keeper'], p: ['Zachraň 20 fotek z rozbitých disků a mobilů.', 'Rescue 20 photos from broken drives and phones.'], ma: S => [S.stat.fotky || 0, 20] },
