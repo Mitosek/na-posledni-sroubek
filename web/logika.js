@@ -658,8 +658,8 @@ const OD_UROVNE = { tel: 2, tisk: 2, ntb: 3, retro: 3, kon: 4, hod: 4, dron: 5, 
 function novaZakazka(S, vynut = {}) {
   const l = uroven(S), typy = typyUrovne(l);
   const typ = vynut.typ || (vynut.zavada && zavada(vynut.zavada).typ) || vyber(typy), k = zakaznik(vynut.povaha);
-  if (typ === 'stavba') { const m = Object.keys(UCELY).filter(x => x !== 'max' || l >= 6).filter(x => !['strih', 'stream'].includes(x) || l >= 5), ucel = vynut.ucel || vyber(m), u = UCELY[ucel]; const barva = u.rgb && vyber(['modra', 'cervena', 'zelena', 'fialova', 'bila']); if (barva) k.b = BARVY_RGB[barva].n;
-    return { id: citac++, typ, k, ucel, barva, rec: vyber(u.rec), ahoj: vyber(POVAHY[k.povaha].ahoj.slice(0, 1)), rozpocet: Math.round(mezi(...u.rozpocet) / 100) * 100, stav: 'novy', den: S.den, termin: S.den + 4, zapis: [], z: null }; }
+  const mar = typeof umi === 'function' && umi(S, 'marek') ? 1.1 : 1; if (typ === 'stavba') { const m = Object.keys(UCELY).filter(x => x !== 'max' || l >= 6).filter(x => !['strih', 'stream'].includes(x) || l >= 5), ucel = vynut.ucel || vyber(m), u = UCELY[ucel]; const barva = u.rgb && vyber(['modra', 'cervena', 'zelena', 'fialova', 'bila']); if (barva) k.b = BARVY_RGB[barva].n;
+    return { id: citac++, typ, k, ucel, barva, rec: vyber(u.rec), ahoj: vyber(POVAHY[k.povaha].ahoj.slice(0, 1)), rozpocet: Math.round(mezi(...u.rozpocet) * mar / 100) * 100, stav: 'novy', den: S.den, termin: S.den + 4, zapis: [], z: null }; }
   const mozne = ZAVADY.filter(x => x.typ === typ && (!x.mik || S.vyl.mikroskop) && x.lvl <= Math.max(1, l - (OD_UROVNE[typ] ? OD_UROVNE[typ] - 1 : 0)) && !(S.posledni || []).includes(x.id)), seznam = mozne.length ? mozne : ZAVADY.filter(x => x.typ === typ && x.lvl === 1 && !x.mik);
   let s = R.n() * seznam.reduce((a, x) => a + x.vaha, 0), f = seznam.find(x => (s -= x.vaha) < 0) || seznam[0]; if (vynut.zavada) f = zavada(vynut.zavada);
   const z = nove(typ, l); f.uprav(z); if (chlazene(z) && f.op[0] !== 'cisteni') z.prach = mezi(0, .3);
@@ -697,8 +697,8 @@ const novaHra = () => ({ v: 1, den: 1, cas: 540, penize: 4500, xp: 0, vyl: {}, s
 // ---------- Bazar ----------
 function hodnotaZ(z) { return z.typ === 'pc' ? Math.round(Object.values(z.prvky).reduce((a, e) => a + (DILY[e.dil]?.cena ?? 0), DILY[z.skrin].cena) * .62) : model(z.model).cena; }
 function nabidkaBazaru(S) {
-  const l = uroven(S), typ = vyber(typyUrovne(Math.max(2, l))), z = nove(typ, l), f = vyber(ZAVADY.filter(x => x.typ === typ)); f.uprav(z); if (chlazene(z)) z.prach = Math.max(z.prach, mezi(.2, .8));
-  const c = hodnotaZ(z); return { id: citac++, z, zavada: f.id, hodnota: c, cena: Math.round(c * mezi(.4, .6) / 50) * 50, rec: vyber(f.rec), kdo: zakaznik() };
+  const l = uroven(S), typ = vyber(typyUrovne(Math.max(2, l))), z = nove(typ, l), f = vyber(ZAVADY.filter(x => x.typ === typ && (!x.mik || S.vyl.mikroskop))); f.uprav(z); if (chlazene(z)) z.prach = Math.max(z.prach, mezi(.2, .8));
+  const c = hodnotaZ(z); return { id: citac++, z, zavada: f.id, hodnota: c, cena: Math.round(c * mezi(.4, .6) * (typeof umi === 'function' && umi(S, 'karel') ? .9 : 1) / 50) * 50, rec: vyber(f.rec), kdo: zakaznik() };
 }
 // Pravděpodobnost, že se vystavený kus za den prodá
 const sanceProdeje = (cena, hodnota, pov) => omez(1.55 - cena / hodnota * 1.15 + (pov - 3) * .08, .02, .95);
