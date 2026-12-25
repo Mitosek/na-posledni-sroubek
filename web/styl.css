@@ -107,3 +107,7 @@ button{box-shadow:inset 0 1px #ffffff12,0 1px 2px #0004}.hl{box-shadow:inset 0 1
 #lista{background:linear-gradient(#1b2127fa,#14181df2);box-shadow:0 1px #ffffff14,0 6px 18px #0006}#nastroje button{background:linear-gradient(#2b353d,#1e252b);box-shadow:inset 0 1px #ffffff14,0 3px 8px #0006}#nastroje button[aria-pressed=true]{background:linear-gradient(#4a5159,#343b43)}.papir{background:linear-gradient(#fefefa,#f6f5ec)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 body[data-kv="1"]:not(.foto) #platno{filter:contrast(1.07) saturate(1.1)}
+
+/* První den: kroky a blikající tlačítko */
+.krU{grid-column:1/-1;display:grid;gap:6px}.krU b{font-size:15px;color:#24507f}.krU i{display:flex;gap:5px}.krU u{flex:1;height:6px;border-radius:3px;background:#0002}.krU u.ok{background:#3c8f6a}.krU u.ted{background:#f0c419}
+.uciT{position:relative;outline:3px solid #f0c419;outline-offset:3px;animation:uciB .8s ease-in-out infinite alternate}@keyframes uciB{to{outline-offset:7px;outline-color:#f0c41966}}@media(prefers-reduced-motion:reduce){.uciT{animation:none}}#kancelar .zamc{margin:12px 10px;font-size:14px;line-height:1.3;opacity:.6}
