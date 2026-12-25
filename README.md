@@ -20,6 +20,7 @@ Otevři `web/index.html` v prohlížeči. Nic se neinstaluje, hra potřebuje jen
 | `verze-7` | hratelný automat, soupeř FixPoint se souboji, mikroskop, vlastní vynálezy |
 | `verze-8` | byt a večery s kamarády, kočka, fotorežim, tři uložené hry a přenos kódem |
 | `verze-9` | štítky zakázek: čeká na díly, díly dorazily |
+| `verze-10` | lepší grafika: čisté stíny a barvy, nová podložka a miska na šroubky, prach, praskliny, nohy zákazníků, obrázky vylepšení, ikony v menu |
 
 Každá nová verze vzniká ve vlastní větvi `verze-N`. Když se něco pokazí, stačí se vrátit k předchozí.
 
