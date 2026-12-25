@@ -1,10 +1,10 @@
 {
   "name": "na-posledni-sroubek",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "private": true,
   "description": "3D hra o servisu počítačů, mobilů a elektroniky",
   "scripts": {
-    "test": "node test.js && node test2.js",
+    "test": "node test.js && node test2.js && node test3.js",
     "test:web": "bash testy.sh",
     "build:three": "esbuild vstup.js --bundle --minify --format=iife --global-name=THREE --legal-comments=inline --outfile=web/three.js"
   },
