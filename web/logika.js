@@ -401,7 +401,8 @@ const nabidkaPraci = typ => [...PRACE_KAT[typ].map(k => 'vymena:' + k), 'zapojen
 function prace(z, op) {
   if (PRACE[op]) return { n: PRACE[op][0], prace: PRACE[op][1], dily: op === 'pajeni:hdmi' ? 190 : op.startsWith('pajeni') ? 35 : 0 };
   const kat = op.split(':')[1], id = SCHEMA[z.typ].find(p => p.kat === kat).id, d = dil(z, id) || kompatibilni(z, id)[0];
-  return { n: [`Výměna: ${KAT[kat][0][0].toLowerCase() + KAT[kat][0].slice(1)}`, `Replace: ${KAT[kat][1][0] === 'C' && KAT[kat][1].startsWith('CPU') || KAT[kat][1].startsWith('BIOS') ? KAT[kat][1] : KAT[kat][1].toLowerCase()}`], prace: CENA_PRACE[kat], dily: standard(z, id)?.cena ?? d.cena };
+  const mala = s => /^[A-ZÁ-Ž]{2}|T-CON/.test(s) ? s : s[0].toLowerCase() + s.slice(1);
+  return { n: [`Výměna: ${mala(KAT[kat][0])}`, `Replace: ${mala(KAT[kat][1])}`], prace: CENA_PRACE[kat], dily: standard(z, id)?.cena ?? d.cena };
 }
 // Díly, které se do zařízení hodí místo daného prvku
 function kompatibilni(z, id) {
